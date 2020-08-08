@@ -52,7 +52,7 @@ source : mv-rlu/include/mvrlu.h
 source : mv-rlu/lib/mvrlu.c
 
 # How to use
-RLU 스레드를 미리 만들어두고, 각 스레드한테 일 주는 느낌
+RLU 스레드를 미리 만들어두고, 각 스레드를 활용해 일 처리하는 느낌
 
 1. 프로그램 시작 : RLU_INIT()
 
