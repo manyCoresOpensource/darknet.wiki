@@ -47,13 +47,27 @@ source : mv-rlu/include/mvrlu.h
 source : mv-rlu/lib/mvrlu.c
 
 # How to use
-1. RLU_INIT()
-2. 기존 포인터 연산은 모두 RLU 함수 사용
+RLU 스레드를 미리 만들어두고, 각 스레드한테 일 주는 느낌
 
-5. RLU_FINISH()
+1. 프로그램 시작 : RLU_INIT()
 
-### Example
+2. 스레드가 수행할(병렬처리할) 로직 작성법  
+     2-1. malloc, free, 포인터 연산은 모두 RLU 함수 사용 
+         (RLU_ALLOC, RLU_FREE, RLU_ASSIGN_PTR, RLU_IS_SAME_PTRS, RLU_DEREF)  
+     2-1. read  : RLU_READER_LOCK(), RLU_READER_UNLOCK()  
+     2-2. write : RLU_TRY_LOCK() -> 실패시 RLU_ABORT()후 재시도(goto문 등)  
+     
+3. 스레드 생성 및 삭제  
+    3-1. 생성 : RLU_THREAD_ALLOC() -> RLU_THREAD_INIT()  
+    3-2. 삭제 : RLU_THREAD_FINSIH() -> RLU_THREAD_FREE()  
+
+3. 프로그램 종료 : RLU_FINISH()
+
+### Example (오름차순 연결리스트에 새로운 원소 삽입)
+
     // mv-rlu/benchmark/rlu/hash-list.c
+    // self는 스레드 (rlu_thread_data_t=mvrlu_thread_struct_t)
+
     int rlu_list_add(rlu_thread_data_t *self, list_t *p_list, val_t val) {
             int result;
             node_t *p_prev, *p_next;
