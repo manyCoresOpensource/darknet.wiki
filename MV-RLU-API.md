@@ -11,8 +11,8 @@
 - read 도중 write 발생 : blocked 
 - write 도중 write 발생 : blocked (하나만 가능. critical section)  
 
-ref : https://ozt88.tistory.com/36, https://kukuta.tistory.com/35
-
+ref (Read/Write lock) : https://ozt88.tistory.com/36, https://kukuta.tistory.com/35  
+ref (MV-RLU) : https://www.youtube.com/watch?v=nyIIvBR6REg&feature=emb_title
 # API Description
 ### Initialize / Deinitialize
 * for MV-RLU framework  
