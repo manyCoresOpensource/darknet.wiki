@@ -1,3 +1,18 @@
+# MV-RLU?
+### 기존 Read/Write lock
+- read 도중 read 발생 : no block (몇 놈이 동시에 읽든 상관없음)
+- write 도중 read 발생 : blocked
+- read 도중 write 발생 : blocked
+- write 도중 write 발생 : blocked 
+
+### MV-RLU
+- read 도중 read 발생 : no block  
+- write 도중 read 발생 : no block (read 발생 시점 기준, 가장 최근 commit clock을 가진 노드 값 read)  
+- read 도중 write 발생 : blocked 
+- write 도중 write 발생 : blocked (하나만 가능. critical section)  
+
+ref : https://ozt88.tistory.com/36, https://kukuta.tistory.com/35
+
 # API Description
 ### Initialize / Deinitialize
 * for MV-RLU framework  
