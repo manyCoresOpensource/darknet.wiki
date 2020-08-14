@@ -52,7 +52,8 @@ source : mv-rlu/include/mvrlu.h
 source : mv-rlu/lib/mvrlu.c
 
 # How to use
-RLU 스레드를 미리 만들어두고, 각 스레드를 활용해 일 처리하는 느낌
+RLU 스레드를 미리 만들어두고, 각 스레드를 활용해 일 처리하되 크리티컬 섹션은 Lock 잡는 느낌  
+※ 사전조사 필요 : 어딜 기준으로 스레드 병렬처리 할지, 어딜 크리티컬 섹션으로 잡을지, 해당 크리티컬 섹션을 어떻게 컨트롤 할지 
 
 1. 프로그램 시작 : RLU_INIT()
 
