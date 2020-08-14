@@ -60,7 +60,7 @@ RLU 스레드를 미리 만들어두고, 각 스레드를 활용해 일 처리�
      2-1. malloc, free, 포인터 연산은 모두 RLU 함수 사용 
          (RLU_ALLOC, RLU_FREE, RLU_ASSIGN_PTR, RLU_IS_SAME_PTRS, RLU_DEREF)  
      2-1. read  : RLU_READER_LOCK(), RLU_READER_UNLOCK()  
-     2-2. write : RLU_TRY_LOCK() -> 실패시 RLU_ABORT()후 재시도(goto문 등)  
+     2-2. write : RLU_TRY_LOCK() -> 실패시 RLU_ABORT()후 재시도(goto문 등).  ※ TRY_LOCK을 MUTEX처럼 사용  
      
 3. 스레드 생성 및 삭제  
     3-1. 생성 : RLU_THREAD_ALLOC() -> RLU_THREAD_INIT()  
