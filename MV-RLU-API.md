@@ -21,28 +21,41 @@ ref (MV-RLU) : https://youtu.be/nyIIvBR6REg
 # API Description
 ### Initialize / Deinitialize
 * for MV-RLU framework  
-`int RLU_INIT()` ---- return : 정상 성공시 0   
-`void RLU_FINISH()`  
+`int RLU_INIT()` ---- return : 정상 성공시 0.  프로그램 초기에 필요
+`void RLU_FINISH()`  : 프로그램 종료 전에 필요
 
 * for POSIX thread  
-`mvrlu_thread_struct_t *RLU_THREAD_ALLOC()`  
+`mvrlu_thread_struct_t *RLU_THREAD_ALLOC()` 
   self = RLU_THREAD_ALLOC()  
-`void RLU_THREAD_INIT(self)`  
-`void RLU_THREAD_FINISH(self)`  
+`void RLU_THREAD_INIT(self)`
+`void RLU_THREAD_FINISH(self)` 
 `void RLU_THREAD_FREE(self)`  
 
 ### Lock Functions
 `void RLU_READER_LOCK(self)` ---- phread_rwlock_rdlock()  
-`void RLU_READER_UNLOCK(self)` ---- pthread_rwlock_unlock()  
-`int RLU_TRY_LOCK(self, p)` ---- pthread_rwlock_trywrlock()  
+`void RLU_READER_UNLOCK(self)` ---- pthread_rwlock_unlock()
+> MV_RLU와 관련된 것을 읽을때 필수  
+  
+`int RLU_TRY_LOCK(self, p)` ---- pthread_rwlock_trywrlock().
+> p는 기존 p를 복제한 새로운 노드가 됨 (p'라 지칭)  
+> 참조값은 복사되어 같지만, 주소값은 다름 (*p=*p', p!=p')   
+> ※주의 : *p' 값은 기존과 같지만, *(p'+1)은 다름. 기존 p가 배열이라면 p[0]만 복사되고 나머진 안된다.
+
 `void RLU_ABORT(self)` ---- RLU_TRY_LOCK 과 연달아 쓰임    
 
 ### Pointer operations
-`void RLU_ALLOC(size)` ---- malloc(size)   
+`void RLU_ALLOC(size)` ---- malloc(size) 
+> MV-RLU의 malloc. commit clock이 기록됨
+  
 `void RLU_FREE(self, p)` ---- free(p)  
+> 
 `void RLU_ASSIGN_PTR(self, p, q)` ---- p = q  
+> 
 `int RLU_IS_SAME_PTRS(p, q)` ---- p == q  
+> 
 `void RLU_DEREF(self, p)` ---- *p  
+> p, p', p''...(같은 p지만 commit clock이 다른 애들) 중에서 가장 최근 commit clock을 가진 놈 주소 가져옴  
+> ※ Pre-condition : RLU_READER_LOCK 
 
 ### Etc
 `int RLU_TRY_LOCK_CONST(self, p)`  
@@ -127,3 +140,5 @@ RLU 스레드를 미리 만들어두고, 각 스레드를 활용해 일 처리�
 
             return result;
     }
+
+# Caution!!
